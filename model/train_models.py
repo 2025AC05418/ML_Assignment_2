@@ -20,11 +20,25 @@ from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
-from xgboost import XGBClassifier
 
 
 RANDOM_STATE = 42
 MODEL_DIR = Path(__file__).resolve().parent
+ROOT_DIR = MODEL_DIR.parent
+CLASS_LABELS = {0: "Benign", 1: "Malignant"}
+
+
+def load_prepared_dataset() -> tuple[pd.DataFrame, pd.Series]:
+    dataset = load_breast_cancer(as_frame=True)
+    X = dataset.data.copy()
+    y = pd.Series((dataset.target == 0).astype(int), name="Target")
+    return X, y
+
+
+def calculate_overall_winner(results_df: pd.DataFrame) -> tuple[str, float]:
+    overall_scores = results_df.mean(axis=1)
+    winner = overall_scores.idxmax()
+    return winner, float(overall_scores.loc[winner])
 
 
 def build_models() -> dict[str, object]:
@@ -38,16 +52,6 @@ def build_models() -> dict[str, object]:
             random_state=RANDOM_STATE,
             n_jobs=-1,
         ),
-        "XGBoost": XGBClassifier(
-            n_estimators=200,
-            max_depth=4,
-            learning_rate=0.05,
-            subsample=0.9,
-            colsample_bytree=0.9,
-            eval_metric="logloss",
-            random_state=RANDOM_STATE,
-            n_jobs=-1,
-        ),
     }
 
 
@@ -58,7 +62,6 @@ def model_filename(model_name: str) -> str:
         "K-Nearest Neighbor": "k-nearest_neighbor.pkl",
         "Naive Bayes": "naive_bayes.pkl",
         "Random Forest": "random_forest.pkl",
-        "XGBoost": "xgboost.pkl",
     }[model_name]
 
 
@@ -68,15 +71,14 @@ def save_pickle(path: Path, value: object) -> None:
 
 
 def main() -> None:
-    dataset = load_breast_cancer(as_frame=True)
-    X = dataset.data
-    y = dataset.target
+    X, y = load_prepared_dataset()
 
     print("Loading Breast Cancer Dataset...")
     print(f"Dataset Shape: {X.shape}")
     print(f"Features: {X.shape[1]}")
     print(f"Instances: {X.shape[0]}")
-    print(f"Classes: {sorted(y.unique().tolist())}")
+    print(f"Classes: {sorted(CLASS_LABELS.values())}")
+    print("Diagnosis Encoding: Benign=0, Malignant=1")
 
     X_train, X_test, y_train, y_test = train_test_split(
         X,
@@ -139,6 +141,7 @@ def main() -> None:
         axis=1,
     ).head(20)
     sample_upload_df.to_csv(MODEL_DIR / "sample_upload.csv", index=False)
+    sample_upload_df.to_csv(ROOT_DIR / "test_data.csv", index=False)
 
     print("\n" + "=" * 80)
     print("SAVING MODELS AND RESULTS")
@@ -149,11 +152,14 @@ def main() -> None:
     print(f"Saved: {MODEL_DIR / 'results.csv'}")
     print(f"Saved: {MODEL_DIR / 'feature_names.pkl'}")
     print(f"Saved: {MODEL_DIR / 'sample_upload.csv'}")
+    print(f"Saved: {ROOT_DIR / 'test_data.csv'}")
 
     print("\n" + "=" * 80)
     print("SUMMARY OF RESULTS")
     print("=" * 80)
     print(results_df.round(4))
+    overall_winner, overall_score = calculate_overall_winner(results_df)
+    print(f"\nOverall Winner: {overall_winner} (average metric score: {overall_score:.4f})")
     print("\nTraining Complete! All models and results saved.")
 
 

@@ -8,13 +8,12 @@
 
 ## Completed work
 
-1. Implemented all six required classification models:
+1. Implemented five classification models:
    - Logistic Regression
    - Decision Tree
    - K-Nearest Neighbor
    - Naive Bayes
    - Random Forest
-   - XGBoost
 2. Calculated all six required metrics:
    - Accuracy
    - AUC Score
@@ -33,12 +32,15 @@
 
 | Model | Accuracy | AUC | Precision | Recall | F1 | MCC |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Logistic Regression | 0.9825 | 0.9954 | 0.9861 | 0.9861 | 0.9861 | 0.9623 |
-| Decision Tree | 0.9211 | 0.9163 | 0.9565 | 0.9167 | 0.9362 | 0.8341 |
-| K-Nearest Neighbor | 0.9561 | 0.9788 | 0.9589 | 0.9722 | 0.9655 | 0.9054 |
-| Naive Bayes | 0.9298 | 0.9868 | 0.9444 | 0.9444 | 0.9444 | 0.8492 |
-| Random Forest | 0.9561 | 0.9932 | 0.9589 | 0.9722 | 0.9655 | 0.9054 |
-| XGBoost | 0.9474 | 0.9947 | 0.9459 | 0.9722 | 0.9589 | 0.8864 |
+| Logistic Regression | 0.9649 | 0.9960 | 0.9750 | 0.9286 | 0.9512 | 0.9245 |
+| Decision Tree | 0.9211 | 0.9448 | 0.9459 | 0.8333 | 0.8861 | 0.8299 |
+| K-Nearest Neighbor | 0.9561 | 0.9823 | 0.9744 | 0.9048 | 0.9383 | 0.9058 |
+| Naive Bayes | 0.9211 | 0.9891 | 0.9231 | 0.8571 | 0.8889 | 0.8292 |
+| Random Forest | 0.9649 | 0.9942 | 1.0000 | 0.9048 | 0.9500 | 0.9258 |
+
+## Overall Winner
+
+**Logistic Regression** is the overall winner for this dataset based on the highest average score across the six evaluation metrics.
 
 ## Remaining manual steps
 

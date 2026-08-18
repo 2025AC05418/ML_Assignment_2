@@ -32,7 +32,6 @@ Generated files:
 - `model/k-nearest_neighbor.pkl`
 - `model/naive_bayes.pkl`
 - `model/random_forest.pkl`
-- `model/xgboost.pkl`
 - `model/scaler.pkl`
 - `model/feature_names.pkl`
 - `model/results.csv`

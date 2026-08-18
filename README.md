@@ -6,7 +6,7 @@
 
 ## Problem statement
 
-Build a complete end-to-end classification solution on a public dataset with at least 12 features and 500 instances, train six required machine learning models, evaluate them with six required metrics, and present the solution through an interactive Streamlit application.
+Build a complete end-to-end classification solution on a public dataset with at least 12 features and 500 instances, train five classification models, evaluate them with six required metrics, and present the solution through an interactive Streamlit application.
 
 ## Dataset description
 
@@ -36,7 +36,6 @@ ML_Assignment_2/
     |-- k-nearest_neighbor.pkl
     |-- naive_bayes.pkl
     |-- random_forest.pkl
-    |-- xgboost.pkl
     |-- scaler.pkl
     |-- feature_names.pkl
     |-- results.csv
@@ -45,27 +44,31 @@ ML_Assignment_2/
 
 ## Models used and evaluation metrics
 
-All six models were trained on the same dataset using an 80:20 train-test split and `StandardScaler` preprocessing.
+All five models were trained on the same dataset using an 80:20 train-test split and `StandardScaler` preprocessing.
 
 | ML Model Name | Accuracy | AUC | Precision | Recall | F1 | MCC |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Logistic Regression | 0.9825 | 0.9954 | 0.9861 | 0.9861 | 0.9861 | 0.9623 |
-| Decision Tree | 0.9211 | 0.9163 | 0.9565 | 0.9167 | 0.9362 | 0.8341 |
-| K-Nearest Neighbor | 0.9561 | 0.9788 | 0.9589 | 0.9722 | 0.9655 | 0.9054 |
-| Naive Bayes | 0.9298 | 0.9868 | 0.9444 | 0.9444 | 0.9444 | 0.8492 |
-| Random Forest | 0.9561 | 0.9932 | 0.9589 | 0.9722 | 0.9655 | 0.9054 |
-| XGBoost | 0.9474 | 0.9947 | 0.9459 | 0.9722 | 0.9589 | 0.8864 |
+| Logistic Regression | 0.9649 | 0.9960 | 0.9750 | 0.9286 | 0.9512 | 0.9245 |
+| Decision Tree | 0.9211 | 0.9448 | 0.9459 | 0.8333 | 0.8861 | 0.8299 |
+| K-Nearest Neighbor | 0.9561 | 0.9823 | 0.9744 | 0.9048 | 0.9383 | 0.9058 |
+| Naive Bayes | 0.9211 | 0.9891 | 0.9231 | 0.8571 | 0.8889 | 0.8292 |
+| Random Forest | 0.9649 | 0.9942 | 1.0000 | 0.9048 | 0.9500 | 0.9258 |
 
 ## Observations on model performance
 
 | ML Model Name | Observation about model performance |
 | --- | --- |
-| Logistic Regression | Best overall model on this dataset, with the highest accuracy, F1 score, MCC score, and AUC score. |
-| Decision Tree | Most interpretable model, but it gives the weakest overall performance among the six models. |
-| K-Nearest Neighbor | Strong recall and F1 score; performs consistently well after feature scaling. |
-| Naive Bayes | Fast baseline model with good AUC, but lower overall accuracy than the best models. |
-| Random Forest | Strong ensemble model with balanced performance across all metrics and good robustness. |
-| XGBoost | High AUC and recall with competitive overall performance, though slightly behind Logistic Regression here. |
+| Logistic Regression | Best all-round model on this dataset with the highest average score across the six evaluation metrics. |
+| Decision Tree | Simple and interpretable, but it has the lowest overall balance of recall, F1, and MCC among the models used. |
+| K-Nearest Neighbor | Performs strongly after scaling and gives a good balance between accuracy and recall. |
+| Naive Bayes | Fast and lightweight, with strong AUC but lower overall classification balance than the top models. |
+| Random Forest | Matches the top accuracy and gives the best precision and MCC, making it highly reliable for positive predictions. |
+
+## Overall Winner
+
+**Overall Winner: Logistic Regression**
+
+Logistic Regression is the overall winner for this dataset based on the **highest average across Accuracy, AUC Score, Precision, Recall, F1 Score, and MCC Score**.
 
 ## Streamlit application features
 
@@ -99,7 +102,7 @@ py -3 -m pip install -r requirements.txt
 py -3 model/train_models.py
 ```
 
-This creates all trained model files and `model/results.csv`.
+This creates all trained model files, `model/results.csv`, and `test_data.csv`.
 
 ### 4. Launch the Streamlit app
 

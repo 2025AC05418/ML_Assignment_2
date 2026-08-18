@@ -7,7 +7,6 @@ import random
 from pathlib import Path
 import plotly.graph_objects as go
 import plotly.express as px
-from sklearn.preprocessing import StandardScaler
 from sklearn.datasets import load_breast_cancer
 from sklearn.metrics import confusion_matrix, classification_report, ConfusionMatrixDisplay
 import matplotlib.pyplot as plt
@@ -376,6 +375,16 @@ def add_footer():
     """Add footer with user info to every page"""
     st.markdown("<div class='footer'>G GOVARDHAN REDDY | BITS ID: 2025AC05418</div>", unsafe_allow_html=True)
 
+
+def get_class_label(value):
+    return "Malignant (1)" if int(value) == 1 else "Benign (0)"
+
+
+def calculate_overall_winner(results_df):
+    overall_scores = results_df.mean(axis=1)
+    winner = overall_scores.idxmax()
+    return winner, float(overall_scores.loc[winner])
+
 st.markdown("### ML Classification Models - Breast Cancer Dataset")
 
 # Get model directory
@@ -390,8 +399,7 @@ def load_models_and_data():
         "decision_tree.pkl",
         "k-nearest_neighbor.pkl",
         "naive_bayes.pkl",
-        "random_forest.pkl",
-        "xgboost.pkl"
+        "random_forest.pkl"
     ]
     
     for file in model_files:
@@ -474,8 +482,16 @@ if models_loaded:
                         with col:
                             best_model = results_df[metric].idxmax()
                             best_score = results_df[metric].max()
-                            st.metric(metric[:8], f"{best_score:.4f}")
-        
+                            st.metric(metric[:8], f"{best_score:.4f}", best_model)
+
+        winner_name, winner_score = calculate_overall_winner(results_df)
+        st.markdown("---")
+        st.subheader("Overall Winner")
+        st.success(
+            f"**{winner_name}** is the overall winner for this dataset based on the highest average across Accuracy, AUC Score, Precision, Recall, F1 Score, and MCC Score."
+        )
+        st.metric("Average Metric Score", f"{winner_score:.4f}")
+
         st.markdown("---")
         st.subheader("Metric Visualizations")
         
@@ -594,7 +610,7 @@ if models_loaded:
                     
                     predictions_list.append({
                         'Model': model_name,
-                        'Prediction': 'Malignant (1)' if pred == 1 else 'Benign (0)',
+                        'Prediction': get_class_label(pred),
                         'Class 0 Probability': f"{pred_proba[0]:.4f}",
                         'Class 1 Probability': f"{pred_proba[1]:.4f}"
                     })
@@ -650,7 +666,7 @@ if models_loaded:
             # Load test data from breast cancer dataset
             cancer_data = load_breast_cancer()
             X = cancer_data.data
-            y = cancer_data.target
+            y = 1 - cancer_data.target
             
             # Use last 20 samples as test example
             sample_test_df = pd.DataFrame(
@@ -742,13 +758,13 @@ if models_loaded:
                 
                 # Create results dataframe
                 results_upload = pd.DataFrame({
-                    'Prediction': ['Malignant (1)' if p == 1 else 'Benign (0)' for p in predictions],
+                    'Prediction': [get_class_label(p) for p in predictions],
                     'Class 0 Prob': pred_proba[:, 0].round(4),
                     'Class 1 Prob': pred_proba[:, 1].round(4)
                 })
                 
                 if y_upload is not None:
-                    results_upload['Actual'] = ['Malignant (1)' if p == 1 else 'Benign (0)' for p in y_upload]
+                    results_upload['Actual'] = [get_class_label(p) for p in y_upload]
                     results_upload['Correct'] = predictions == y_upload
                 
                 display_styled_dataframe(results_upload, f"Predictions using {processing_model}")

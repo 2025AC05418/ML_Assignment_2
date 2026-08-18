@@ -9,7 +9,7 @@ https://github.com/2025AC05418/ML_Assignment_2
 
 ## 2. Live Streamlit app link
 
-Add your deployed Streamlit Community Cloud URL here.
+https://2025ac05418-ml-assignment2.streamlit.app/
 
 ## 3. BITS Virtual Lab screenshot
 

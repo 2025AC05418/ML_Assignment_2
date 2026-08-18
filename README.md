@@ -113,7 +113,7 @@ py -3 -m streamlit run app.py
 ## Deployment note
 
 - **GitHub repository link:** https://github.com/2025AC05418/ML_Assignment_2
-- **Live Streamlit app link:** Add the deployed Streamlit Community Cloud URL after publishing the app.
+- **Live Streamlit app link:** https://2025ac05418-ml-assignment2.streamlit.app/
 
 ## Author
 

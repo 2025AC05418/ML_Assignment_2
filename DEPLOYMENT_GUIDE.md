@@ -24,6 +24,8 @@ git push -u origin main
 6. Select file **app.py**.
 7. Click **Deploy**.
 
+**Live Streamlit app:** https://2025ac05418-ml-assignment2.streamlit.app/
+
 ## Expected app features
 
 The deployed app includes:

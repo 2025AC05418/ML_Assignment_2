@@ -93,13 +93,13 @@ cd ML_Assignment_2
 ### 2. Install dependencies
 
 ```bash
-py -3 -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 ### 3. Train the models
 
 ```bash
-py -3 model/train_models.py
+python model/train_models.py
 ```
 
 This creates all trained model files, `model/results.csv`, and `test_data.csv`.
@@ -107,7 +107,7 @@ This creates all trained model files, `model/results.csv`, and `test_data.csv`.
 ### 4. Launch the Streamlit app
 
 ```bash
-py -3 -m streamlit run app.py
+streamlit run app.py
 ```
 
 ## Deployment note
